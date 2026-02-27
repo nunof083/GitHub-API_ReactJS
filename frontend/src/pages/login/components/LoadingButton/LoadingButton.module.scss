@@ -1,0 +1,171 @@
+.loadingButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  border: none;
+  border-radius: 12px; // Changé de 6px à 12px pour plus d'arrondi
+  font-size: 1.1rem; // Changé de 1rem à 1.1rem pour agrandir le texte
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  min-height: 2.75rem;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+
+  .buttonText {
+    transition: opacity 0.2s ease-in-out;
+  }
+
+  .spinner {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  &.loading {
+    .buttonText {
+      opacity: 0.8;
+    }
+  }
+
+  // Primary variant
+  &.primary {
+    background-color: #3b82f6;
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background-color: #2563eb;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+    }
+
+    &:active:not(:disabled) {
+      background-color: #1d4ed8;
+      transform: translateY(0);
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+  }
+
+  // Secondary variant
+  &.secondary {
+    background-color: #f3f4f6;
+    color: #374151;
+    border: 2px solid #d1d5db;
+
+    &:hover:not(:disabled) {
+      background-color: #e5e7eb;
+      border-color: #9ca3af;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    &:active:not(:disabled) {
+      background-color: #d1d5db;
+      transform: translateY(0);
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.3);
+    }
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Dark theme support
+[data-theme="dark"] {
+  .loadingButton {
+    &.primary {
+      background-color: #3b82f6;
+      
+      &:hover:not(:disabled) {
+        background-color: #2563eb;
+      }
+
+      &:active:not(:disabled) {
+        background-color: #1d4ed8;
+      }
+    }
+
+    &.secondary {
+      background-color: #374151;
+      color: #f3f4f6;
+      border-color: #4b5563;
+
+      &:hover:not(:disabled) {
+        background-color: #4b5563;
+        border-color: #6b7280;
+      }
+
+      &:active:not(:disabled) {
+        background-color: #6b7280;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 640px) {
+  .loadingButton {
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .loadingButton {
+    &.primary {
+      border: 2px solid #ffffff;
+    }
+
+    &.secondary {
+      border-width: 2px;
+    }
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .loadingButton {
+    &:hover {
+      transform: none;
+    }
+
+    &:active {
+      transform: none;
+    }
+  }
+
+  .spinner {
+    animation: none;
+    border: 2px solid currentColor;
+    border-radius: 0;
+  }
+}

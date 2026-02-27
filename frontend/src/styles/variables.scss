@@ -1,0 +1,213 @@
+// Variables CSS pour thème clair et sombre
+:root {
+  // Couleurs principales - Thème clair
+  --primary-color: #3498db;
+  --primary-hover: #2980b9;
+  --primary-active: #1f618d;
+  --secondary-color: #2ecc71;
+  --accent-color: #f39c12;
+  --error-color: #e74c3c;
+  --warning-color: #f1c40f;
+  --success-color: #27ae60;
+
+  // Arrière-plans - Thème clair
+  --bg-primary: #f8f9fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f8f9fa;
+  --bg-accent: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  --bg-hover: #e9ecef;
+  --input-bg: #f8f9fa;
+
+  // Texte - Thème clair
+  --text-primary: #2c3e50;
+  --text-secondary: #6c757d;
+  --text-tertiary: #adb5bd;
+  --text-placeholder: #adb5bd;
+  --text-inverse: #ffffff;
+
+  // Bordures - Thème clair
+  --border-color: #e9ecef;
+  --border-hover: #dee2e6;
+  --border-focus: #3498db;
+
+  // Ombres - Thème clair
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 12px 48px rgba(0, 0, 0, 0.15);
+
+  // Focus
+  --focus-ring: 0 0 0 4px rgba(52, 152, 219, 0.1);
+}
+
+// Thème sombre
+[data-theme="dark"] {
+  // Couleurs principales - Thème sombre
+  --primary-color: #58a6ff;
+  --primary-hover: #4493f8;
+  --primary-active: #3182f6;
+  --secondary-color: #7ee787;
+  --accent-color: #ffab40;
+  --error-color: #ff6b6b;
+  --warning-color: #ffd93d;
+  --success-color: #51cf66;
+
+  // Arrière-plans - Thème sombre
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #21262d;
+  --bg-accent: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+  --bg-hover: #30363d;
+  --input-bg: #0d1117;
+
+  // Texte - Thème sombre
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-tertiary: #6e7681;
+  --text-placeholder: #6e7681;
+  --text-inverse: #0d1117;
+
+  // Bordures - Thème sombre
+  --border-color: #30363d;
+  --border-hover: #40464d;
+  --border-focus: #58a6ff;
+
+  // Ombres - Thème sombre
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 12px 48px rgba(0, 0, 0, 0.4);
+
+  // Focus
+  --focus-ring: 0 0 0 4px rgba(88, 166, 255, 0.1);
+}
+
+// Breakpoints
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+
+// Mixins utiles
+@mixin button-base {
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  color: var(--text-inverse);
+  
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary-active));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  
+  &:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+@mixin input-base {
+  padding: 16px 20px;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 16px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+  
+  &:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    background: var(--bg-secondary);
+    box-shadow: var(--focus-ring);
+  }
+  
+  &::placeholder {
+    color: var(--text-placeholder);
+  }
+  
+  &:hover:not(:focus) {
+    border-color: var(--border-hover);
+    background: var(--bg-secondary);
+  }
+}
+
+@mixin button-success {
+  @include button-base;
+  background: linear-gradient(135deg, var(--success-color), #229954);
+  color: var(--text-inverse);
+  
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, #229954, #1e8449);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+@mixin card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+}
+
+@mixin container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  
+  @media (max-width: $breakpoint-md) {
+    padding: 0 16px;
+  }
+}
+
+@mixin fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

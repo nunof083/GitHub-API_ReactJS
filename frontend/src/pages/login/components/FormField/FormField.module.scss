@@ -1,0 +1,137 @@
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+
+  .formLabel {
+    font-size: 1rem; // Changé de 0.875rem à 1rem pour agrandir
+    font-weight: 700; // Changé de 500 à 700 pour mettre en gras
+    color: #374151;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    .required {
+      color: #dc2626;
+      font-weight: 600;
+    }
+  }
+
+  .formInput {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #d1d5db;
+    border-radius: 12px; // Changé de 6px à 12px pour plus d'arrondi
+    font-size: 1rem;
+    line-height: 1.5;
+    background-color: #f8f9fa; // Changé de #ffffff à #f8f9fa pour un gris léger
+    transition: all 0.2s ease-in-out;
+
+    &:focus {
+      outline: none;
+      border-color: #3b82f6;
+      background-color: #ffffff; // Blanc quand sélectionné
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    &:disabled {
+      background-color: #f9fafb;
+      color: #6b7280;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    &::placeholder {
+      color: #9ca3af;
+    }
+  }
+
+  .fieldError {
+    font-size: 0.75rem;
+    color: #dc2626;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    &::before {
+      content: '⚠️';
+      font-size: 0.875rem;
+    }
+  }
+
+  &.hasError {
+    .formInput {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+
+      &:focus {
+        border-color: #dc2626;
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+      }
+    }
+
+    .formLabel {
+      color: #dc2626;
+    }
+  }
+}
+
+// Dark theme support
+[data-theme="dark"] {
+  .formField {
+    .formLabel {
+      color: #f3f4f6;
+    }
+
+    .formInput {
+      background-color: #1f2937;
+      border-color: #4b5563;
+      color: #f3f4f6;
+
+      &:focus {
+        border-color: #60a5fa;
+        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1);
+      }
+
+      &:disabled {
+        background-color: #111827;
+        color: #6b7280;
+      }
+
+      &::placeholder {
+        color: #6b7280;
+      }
+    }
+
+    &.hasError {
+      .formInput {
+        border-color: #f87171;
+        background-color: rgba(220, 38, 38, 0.1);
+
+        &:focus {
+          border-color: #f87171;
+          box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.1);
+        }
+      }
+
+      .formLabel {
+        color: #f87171;
+      }
+    }
+
+    .fieldError {
+      color: #f87171;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 640px) {
+  .formField {
+    .formInput {
+      font-size: 1rem; // Prevents zoom on iOS
+    }
+  }
+}
